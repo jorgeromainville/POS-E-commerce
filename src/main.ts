@@ -40,7 +40,6 @@ async function bootstrap(): Promise<void> {
     credentials: true,
   });
 
-  // Render coloca la app detrás de un proxy: confía en X-Forwarded-*.
   app.set('trust proxy', 1);
   app.enableShutdownHooks();
 

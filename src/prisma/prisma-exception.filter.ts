@@ -44,11 +44,6 @@ function mapPrismaError(
   }
 }
 
-/**
- * Traduce errores conocidos de Prisma a respuestas HTTP consistentes.
- * A diferencia del repositorio base, no lanza excepciones desde el filtro:
- * escribe directamente la respuesta para evitar dobles manejo de errores.
- */
 @Catch(Prisma.PrismaClientKnownRequestError)
 export class PrismaExceptionFilter implements ExceptionFilter {
   catch(

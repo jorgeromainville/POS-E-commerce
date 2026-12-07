@@ -15,11 +15,6 @@ export interface StandardResponse<T> {
   data: T;
 }
 
-/**
- * Envuelve todas las respuestas exitosas en un sobre estándar.
- * Patrón reutilizado de nest-proyecto/src/common/transform.interceptor.ts
- * (se corrigió el typo `succes` -> `success` y `StatusCode` -> `statusCode`).
- */
 @Injectable()
 export class TransformInterceptor<T>
   implements NestInterceptor<T, StandardResponse<T>>

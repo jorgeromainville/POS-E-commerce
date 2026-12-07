@@ -7,11 +7,6 @@ import {
   envValidationSchema,
 } from './config/env.validation';
 
-/**
- * Día 1 (Viernes): fundación del proyecto.
- * El Día 2 (Lunes) incorpora AuthModule, UsersModule, CategoriesModule y
- * ProductsModule sobre esta misma base.
- */
 @Module({
   imports: [
     ConfigModule.forRoot({

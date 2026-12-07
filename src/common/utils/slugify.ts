@@ -1,7 +1,5 @@
-/**
- * Convierte "Camisetas & Sudaderas" -> "camisetas-sudaderas".
- * Sin dependencias externas; soporta acentos y caracteres especiales.
- */
+
+
 export function slugify(value: string): string {
   return value
     .normalize('NFD')

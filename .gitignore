@@ -1,32 +1,27 @@
-# dependencies
 /node_modules
 
-# build
 /dist
 /coverage
 
-# env
 .env
 .env.*
 !.env.example
 
-# logs
 *.log
 npm-debug.log*
 pnpm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 
-# OS / IDE
 .DS_Store
 Thumbs.db
 .idea
 .vscode/*
 !.vscode/extensions.json
 
-# Prisma
 /prisma/migrations/dev.db
 /prisma/*.db
 
-# Nest
 *.tsbuildinfo
+
+/docs

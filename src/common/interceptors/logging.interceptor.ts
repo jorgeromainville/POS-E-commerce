@@ -7,10 +7,6 @@ import {
 } from '@nestjs/common';
 import { Observable, tap } from 'rxjs';
 
-/**
- * Log estructurado de cada petición HTTP.
- * Patrón reutilizado de nest-proyecto/src/common/logging.interceptor.ts.
- */
 @Injectable()
 export class LoggingInterceptor implements NestInterceptor {
   private readonly logger = new Logger('HTTP');
