@@ -1,17 +1,16 @@
 import { Module } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { AppController } from './app.controller';
+import { AuthModule } from './auth/auth.module';
+import { CategoriesModule } from './categories/categories.module';
+import { ProductsModule } from './products/products.module';
+import { UsersModule } from './users/users.module';
 import { PrismaModule } from './prisma/prisma.module';
 import {
   envValidationOptions,
   envValidationSchema,
 } from './config/env.validation';
 
-/**
- * Día 1 (Viernes): fundación del proyecto.
- * El Día 2 (Lunes) incorpora AuthModule, UsersModule, CategoriesModule y
- * ProductsModule sobre esta misma base.
- */
 @Module({
   imports: [
     ConfigModule.forRoot({
@@ -21,6 +20,10 @@ import {
       validationOptions: envValidationOptions,
     }),
     PrismaModule,
+    AuthModule,
+    UsersModule,
+    CategoriesModule,
+    ProductsModule,
   ],
   controllers: [AppController],
 })
