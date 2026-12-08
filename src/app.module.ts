@@ -9,6 +9,10 @@ import { PrismaModule } from './prisma/prisma.module.js';
 import { CashSessionsModule } from './cash-sessions/cash-sessions.module.js';
 import { SalesModule } from './sales/sales.module.js';
 import { InventoryModule } from './inventory/inventory.module.js';
+import { CartModule } from './cart/cart.module.js';
+import { OrdersModule } from './orders/orders.module.js';
+import { ShipmentsModule } from './shipments/shipments.module.js';
+import { PaymentsModule } from './payments/payments.module.js';
 import {
   envValidationOptions,
   envValidationSchema,
@@ -38,6 +42,10 @@ import {
     CashSessionsModule,
     SalesModule,
     InventoryModule,
+    CartModule,
+    OrdersModule,
+    ShipmentsModule,
+    PaymentsModule,
   ],
   controllers: [AppController],
 })
