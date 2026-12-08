@@ -6,7 +6,7 @@ import { EnvVars } from '../../config/env.validation';
 import {
   AuthenticatedUser,
   JwtPayload,
-} from '../../common/interfaces/authenticated-user.interface';
+} from '../interfaces/authenticated-user.interface';
 import { UsersService } from '../../users/users.service';
 
 @Injectable()

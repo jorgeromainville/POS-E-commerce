@@ -12,7 +12,7 @@ import {
   AuthenticatedUser,
   JwtPayload,
   RefreshTokenPayload,
-} from '../common/interfaces/authenticated-user.interface';
+} from './interfaces/authenticated-user.interface';
 import { PrismaService } from '../prisma/prisma.service';
 import { UsersService } from '../users/users.service';
 import { LoginDto } from './dto/login.dto';
