@@ -2,12 +2,12 @@ import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { PassportStrategy } from '@nestjs/passport';
 import { ExtractJwt, Strategy } from 'passport-jwt';
-import { EnvVars } from '../../config/env.validation';
+import { EnvVars } from '../../config/env.validation.js';
 import {
   AuthenticatedUser,
   JwtPayload,
-} from '../interfaces/authenticated-user.interface';
-import { UsersService } from '../../users/users.service';
+} from '../interfaces/authenticated-user.interface.js';
+import { UsersService } from '../../users/users.service.js';
 
 @Injectable()
 export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {

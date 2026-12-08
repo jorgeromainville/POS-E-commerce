@@ -4,11 +4,11 @@ import { NestFactory } from '@nestjs/core';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import 'dotenv/config';
-import { AppModule } from './app.module';
-import { EnvVars } from './config/env.validation';
-import { LoggingInterceptor } from './common/logging.interceptor';
-import { TransformInterceptor } from './common/transform.interceptor';
-import { PrismaExceptionFilter } from './prisma/prisma-exception.filter';
+import { AppModule } from './app.module.js';
+import { EnvVars } from './config/env.validation.js';
+import { LoggingInterceptor } from './common/logging.interceptor.js';
+import { TransformInterceptor } from './common/transform.interceptor.js';
+import { PrismaExceptionFilter } from './prisma/prisma-exception.filter.js';
 
 async function bootstrap(): Promise<void> {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);

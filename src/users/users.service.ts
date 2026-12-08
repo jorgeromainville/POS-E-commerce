@@ -3,13 +3,13 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { Prisma, Role } from '@prisma/client';
+import { Prisma, Role } from '../generated/prisma/client.js';
 import bcrypt from 'bcryptjs';
-import { PrismaService } from '../prisma/prisma.service';
-import { CreateUserDto } from './dto/create-user.dto';
-import { QueryUsersDto } from './dto/query-users.dto';
-import { UpdateProfileDto } from './dto/update-profile.dto';
-import { UpdateUserDto } from './dto/update-user.dto';
+import { PrismaService } from '../prisma/prisma.service.js';
+import { CreateUserDto } from './dto/create-user.dto.js';
+import { QueryUsersDto } from './dto/query-users.dto.js';
+import { UpdateProfileDto } from './dto/update-profile.dto.js';
+import { UpdateUserDto } from './dto/update-user.dto.js';
 
 const PUBLIC_USER_SELECT = {
   id: true,
