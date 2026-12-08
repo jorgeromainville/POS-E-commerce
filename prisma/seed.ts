@@ -1,12 +1,17 @@
+import 'dotenv/config';
+import { PrismaPg } from '@prisma/adapter-pg';
 import {
   CashSessionStatus,
   InventoryMovementType,
   PrismaClient,
   Role,
-} from '@prisma/client';
+} from '../src/generated/prisma/client.js';
 import bcrypt from 'bcryptjs';
 
-const prisma = new PrismaClient();
+const adapter = new PrismaPg({
+  connectionString: process.env.DATABASE_URL ?? '',
+});
+const prisma = new PrismaClient({ adapter });
 
 interface SeedUser {
   email: string;

@@ -4,19 +4,19 @@ import {
 } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { JwtService } from '@nestjs/jwt';
-import { Role, User } from '@prisma/client';
+import { Role, User } from '../generated/prisma/client.js';
 import bcrypt from 'bcryptjs';
 import { createHash } from 'crypto';
-import { EnvVars } from '../config/env.validation';
+import { EnvVars } from '../config/env.validation.js';
 import {
   AuthenticatedUser,
   JwtPayload,
   RefreshTokenPayload,
-} from './interfaces/authenticated-user.interface';
-import { PrismaService } from '../prisma/prisma.service';
-import { UsersService } from '../users/users.service';
-import { LoginDto } from './dto/login.dto';
-import { RegisterDto } from './dto/register.dto';
+} from './interfaces/authenticated-user.interface.js';
+import { PrismaService } from '../prisma/prisma.service.js';
+import { UsersService } from '../users/users.service.js';
+import { LoginDto } from './dto/login.dto.js';
+import { RegisterDto } from './dto/register.dto.js';
 
 export interface RequestMeta {
   ip?: string;

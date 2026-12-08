@@ -1,7 +1,7 @@
 import { ExecutionContext, ForbiddenException } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { Role } from '@prisma/client';
-import { RolesGuard } from './roles.guard';
+import { Role } from '../../generated/prisma/client.js';
+import { RolesGuard } from './roles.guard.js';
 
 function buildContext(role?: Role): ExecutionContext {
   return {
@@ -16,7 +16,7 @@ function buildContext(role?: Role): ExecutionContext {
 describe('RolesGuard', () => {
   it('permite el acceso cuando el handler no declara roles', () => {
     const reflector = {
-      getAllAndOverride: jest.fn().mockReturnValue(undefined),
+      getAllAndOverride: vi.fn().mockReturnValue(undefined),
     } as unknown as Reflector;
     const guard = new RolesGuard(reflector);
 
@@ -25,7 +25,7 @@ describe('RolesGuard', () => {
 
   it('permite el acceso cuando el rol coincide', () => {
     const reflector = {
-      getAllAndOverride: jest.fn().mockReturnValue([Role.ADMIN]),
+      getAllAndOverride: vi.fn().mockReturnValue([Role.ADMIN]),
     } as unknown as Reflector;
     const guard = new RolesGuard(reflector);
 
@@ -34,7 +34,7 @@ describe('RolesGuard', () => {
 
   it('lanza 403 cuando el rol no coincide', () => {
     const reflector = {
-      getAllAndOverride: jest.fn().mockReturnValue([Role.ADMIN]),
+      getAllAndOverride: vi.fn().mockReturnValue([Role.ADMIN]),
     } as unknown as Reflector;
     const guard = new RolesGuard(reflector);
 

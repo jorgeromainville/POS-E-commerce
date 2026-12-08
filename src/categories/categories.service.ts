@@ -3,12 +3,12 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { Prisma } from '@prisma/client';
-import { slugify } from '../common/utils/slugify';
-import { PrismaService } from '../prisma/prisma.service';
-import { CreateCategoryDto } from './dto/create-category.dto';
-import { QueryCategoriesDto } from './dto/query-categories.dto';
-import { UpdateCategoryDto } from './dto/update-category.dto';
+import { Prisma } from '../generated/prisma/client.js';
+import { slugify } from '../common/utils/slugify.js';
+import { PrismaService } from '../prisma/prisma.service.js';
+import { CreateCategoryDto } from './dto/create-category.dto.js';
+import { QueryCategoriesDto } from './dto/query-categories.dto.js';
+import { UpdateCategoryDto } from './dto/update-category.dto.js';
 
 @Injectable()
 export class CategoriesService {

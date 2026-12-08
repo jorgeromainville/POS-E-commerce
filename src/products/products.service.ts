@@ -3,15 +3,15 @@ import {
   Injectable,
   NotFoundException,
 } from '@nestjs/common';
-import { Prisma } from '@prisma/client';
-import { slugify } from '../common/utils/slugify';
-import { PrismaService } from '../prisma/prisma.service';
-import { CreateProductDto } from './dto/create-product.dto';
+import { Prisma } from '../generated/prisma/client.js';
+import { slugify } from '../common/utils/slugify.js';
+import { PrismaService } from '../prisma/prisma.service.js';
+import { CreateProductDto } from './dto/create-product.dto.js';
 import {
   ProductSort,
   QueryProductsDto,
-} from './dto/query-products.dto';
-import { UpdateProductDto } from './dto/update-product.dto';
+} from './dto/query-products.dto.js';
+import { UpdateProductDto } from './dto/update-product.dto.js';
 
 const PRODUCT_INCLUDE = {
   category: {
