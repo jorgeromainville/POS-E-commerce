@@ -6,8 +6,8 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import 'dotenv/config';
 import { AppModule } from './app.module';
 import { EnvVars } from './config/env.validation';
-import { LoggingInterceptor } from './common/interceptors/logging.interceptor';
-import { TransformInterceptor } from './common/interceptors/transform.interceptor';
+import { LoggingInterceptor } from './common/logging.interceptor';
+import { TransformInterceptor } from './common/transform.interceptor';
 import { PrismaExceptionFilter } from './prisma/prisma-exception.filter';
 
 async function bootstrap(): Promise<void> {
