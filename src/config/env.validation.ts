@@ -2,11 +2,6 @@ import Joi from 'joi';
 
 export type NodeEnv = 'development' | 'production' | 'test';
 
-/**
- * Contrato tipado de variables de entorno.
- * Se usa como `ConfigService<EnvVars, true>` para que `get/getOrThrow`
- * devuelvan tipos concretos (sin `any` ni `string | undefined`).
- */
 export interface EnvVars {
   NODE_ENV: NodeEnv;
   PORT: number;

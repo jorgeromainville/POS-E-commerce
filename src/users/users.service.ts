@@ -89,14 +89,12 @@ export class UsersService {
     return user;
   }
 
-  /** Uso interno de autenticación: incluye el hash de la contraseña. */
   findByEmailWithPassword(email: string) {
     return this.prisma.user.findUnique({
       where: { email: email.toLowerCase().trim() },
     });
   }
 
-  /** Uso interno de Passport: solo usuarios activos. */
   findActiveById(id: string) {
     return this.prisma.user.findFirst({
       where: { id, isActive: true },

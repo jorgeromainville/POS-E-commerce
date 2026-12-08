@@ -13,7 +13,6 @@ export interface RefreshTokenPayload {
   type: 'refresh';
 }
 
-/** Objeto que Passport adjunta en `request.user`. */
 export interface AuthenticatedUser {
   id: string;
   email: string;

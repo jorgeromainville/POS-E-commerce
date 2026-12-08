@@ -33,8 +33,7 @@ export class AuthService {
   ) {}
 
   async register(dto: RegisterDto) {
-    // El registro público SIEMPRE crea CUSTOMER. Jamás se acepta `role`
-    // desde el cliente para evitar escalamiento de privilegios.
+
     return this.usersService.create({
       email: dto.email,
       password: dto.password,
@@ -84,8 +83,6 @@ export class AuthService {
       throw new UnauthorizedException('Usuario inactivo o inexistente');
     }
 
-    // Rotación con control de concurrencia: solo el primer request que
-    // revoca el token puede emitir el nuevo par.
     const revoked = await this.prisma.refreshToken.updateMany({
       where: { id: stored.id, revokedAt: null },
       data: { revokedAt: new Date() },
