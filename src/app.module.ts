@@ -6,6 +6,9 @@ import { CategoriesModule } from './categories/categories.module.js';
 import { ProductsModule } from './products/products.module.js';
 import { UsersModule } from './users/users.module.js';
 import { PrismaModule } from './prisma/prisma.module.js';
+import { CashSessionsModule } from './cash-sessions/cash-sessions.module.js';
+import { SalesModule } from './sales/sales.module.js';
+import { InventoryModule } from './inventory/inventory.module.js';
 import {
   envValidationOptions,
   envValidationSchema,
@@ -32,6 +35,9 @@ import {
     UsersModule,
     CategoriesModule,
     ProductsModule,
+    CashSessionsModule,
+    SalesModule,
+    InventoryModule,
   ],
   controllers: [AppController],
 })
