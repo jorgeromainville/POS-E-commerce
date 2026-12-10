@@ -57,8 +57,7 @@ async function bootstrap(): Promise<void> {
     .addTag('Products', 'Catálogo: productos e inventario disponible')
     .addTag('Health', 'Estado del servicio')
     .addServer(
-      configService.get('RENDER_EXTERNAL_URL') ??
-        `http://localhost:${port}`,
+      process.env.RENDER_EXTERNAL_URL ?? `http://localhost:${port}`,
       'Servidor actual',
     )
     .build();
