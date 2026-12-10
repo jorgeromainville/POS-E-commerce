@@ -63,7 +63,7 @@ async function bootstrap(): Promise<void> {
     .build();
 
   const documentFactory = () => SwaggerModule.createDocument(app, swaggerConfig);
-  SwaggerModule.setup('api', app, documentFactory, {
+  SwaggerModule.setup('api/docs', app, documentFactory, {
     swaggerOptions: { persistAuthorization: true },
   });
 
