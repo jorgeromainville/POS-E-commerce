@@ -56,6 +56,11 @@ async function bootstrap(): Promise<void> {
     .addTag('Categories', 'Catálogo: categorías')
     .addTag('Products', 'Catálogo: productos e inventario disponible')
     .addTag('Health', 'Estado del servicio')
+    .addServer(
+      configService.get('RENDER_EXTERNAL_URL') ??
+        `http://localhost:${port}`,
+      'Servidor actual',
+    )
     .build();
 
   const documentFactory = () => SwaggerModule.createDocument(app, swaggerConfig);
