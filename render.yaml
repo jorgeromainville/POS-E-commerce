@@ -5,7 +5,7 @@ services:
     plan: free
     region: oregon
     buildCommand: corepack enable && pnpm install --frozen-lockfile && pnpm prisma:generate && pnpm build
-    startCommand: pnpm prisma:deploy && node dist/main.js
+    startCommand: DATABASE_URL="$DIRECT_URL" pnpm prisma:deploy && node dist/main.js
     healthCheckPath: /health
     autoDeploy: true
     envVars:
