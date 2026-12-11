@@ -56,6 +56,10 @@ async function bootstrap(): Promise<void> {
     .addTag('Categories', 'Catálogo: categorías')
     .addTag('Products', 'Catálogo: productos e inventario disponible')
     .addTag('Health', 'Estado del servicio')
+    .addTag(
+      'Payments (MockPay)',
+      'Pasarela sandbox: intención de pago, webhook y retorno',
+    )
     .addServer(
       process.env.RENDER_EXTERNAL_URL ?? `http://localhost:${port}`,
       'Servidor actual',
